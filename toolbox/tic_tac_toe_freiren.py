@@ -6,7 +6,6 @@ class Board:
         self.squares = [["" for _ in range(3)] for _ in range(3)]
 
     def make_move(self, row, column, mark):
-        """Place a mark and return whether the move was accepted."""
         if mark not in ("X", "O") or not (0 <= row < 3 and 0 <= column < 3):
             return False
         if self.squares[row][column] or self.winner() is not None:
@@ -16,7 +15,6 @@ class Board:
         return True
 
     def winner(self):
-        """Return the winning mark, or None if nobody has won."""
         lines = self.squares.copy()
         for column in range(3):
             lines.append([self.squares[row][column] for row in range(3)])
@@ -29,7 +27,6 @@ class Board:
         return None
 
     def empty_squares(self):
-        """List the row and column of each empty square."""
         return [
             (row, column)
             for row in range(3)
@@ -41,7 +38,6 @@ class Board:
         return not self.empty_squares() and self.winner() is None
 
     def computer_move(self):
-        """Try to place O in a randomly chosen empty square."""
         available = self.empty_squares()
         if not available:
             return False

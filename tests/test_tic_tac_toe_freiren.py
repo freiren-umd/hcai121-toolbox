@@ -1,16 +1,12 @@
 import pytest
 
-from toolbox.tic_tac_toe import Board
+from toolbox.tic_tac_toe_freiren import Board
 
 
 @pytest.mark.parametrize(
     "squares",
-    [
-        [(0, 0), (0, 1), (0, 2)],
-        [(0, 1), (1, 1), (2, 1)],
-        [(0, 0), (1, 1), (2, 2)],
-        [(0, 2), (1, 1), (2, 0)],
-    ],
+    [[(0, 0), (0, 1), (0, 2)], [(0, 1), (1, 1), (2, 1)],
+     [(0, 0), (1, 1), (2, 2)], [(0, 2), (1, 1), (2, 0)],],
     ids=["row", "column", "main_diagonal", "other_diagonal"],
 )
 def test_three_matching_marks_win(squares):

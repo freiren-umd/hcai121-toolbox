@@ -1,6 +1,6 @@
 import streamlit as st
 
-from toolbox.tic_tac_toe import Board
+from toolbox.tic_tac_toe_freiren import Board
 
 st.title("Tic-Tac-Toe")
 st.caption("by Nicolas Freire")
