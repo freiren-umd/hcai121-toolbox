@@ -35,7 +35,7 @@ def test_cannot_overwrite_a_square():
     assert not board.make_move(1, 1, "O")
     assert board.squares[1][1] == "X"
 
-
+#This is an additional test to ensure that the computer plays exactly one empty square when making a move.
 def test_computer_plays_exactly_one_empty_square():
     board = Board()
     assert board.make_move(0, 0, "X")
