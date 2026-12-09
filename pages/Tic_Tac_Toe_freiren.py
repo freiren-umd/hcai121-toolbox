@@ -4,15 +4,14 @@ from toolbox.tic_tac_toe_freiren import Board
 st.title("Tic-Tac-Toe")
 st.caption("by Nicolas Freire")
 
-# Streamlit reruns this whole file after every click, so the board
-# is kept in st.session_state, which survives the reruns.
+#rerun this whole file after every click, board is kept in st.session_state
 if "tic_tac_toe_board" not in st.session_state:
     st.session_state["tic_tac_toe_board"] = Board()
 board = st.session_state["tic_tac_toe_board"]
 
 st.write("You are X. Click an empty square to play.")
 
-# Draw the board as 3 rows of 3 buttons.  Each button needs its own key.
+#3x3 grid with buttons, if there is click, make the move and computer plays
 for row in range(3):
     columns = st.columns(3)
     for column in range(3):
