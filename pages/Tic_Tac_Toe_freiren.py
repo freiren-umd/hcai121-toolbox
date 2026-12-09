@@ -1,48 +1,37 @@
 import streamlit as st
-
 from toolbox.tic_tac_toe_freiren import Board
 
 st.title("Tic-Tac-Toe")
 st.caption("by Nicolas Freire")
 
+# Streamlit reruns this whole file after every click, so the board
+# is kept in st.session_state, which survives the reruns.
 if "tic_tac_toe_board" not in st.session_state:
     st.session_state["tic_tac_toe_board"] = Board()
 board = st.session_state["tic_tac_toe_board"]
 
+st.write("You are X. Click an empty square to play.")
 
-def play_turn(row, column):
-    if board.make_move(row, column, "X") and board.winner() is None:
-        board.computer_move()
-
-
-def new_game():
-    st.session_state["tic_tac_toe_board"] = Board()
-
+# Draw the board as 3 rows of 3 buttons.  Each button needs its own key.
+for row in range(3):
+    columns = st.columns(3)
+    for column in range(3):
+        label = board.squares[row][column] or "·"
+        if columns[column].button(label, key=f"square_{row}_{column}"):
+            # make_move returns False if the square is taken or the game is over.
+            if board.make_move(row, column, "X") and board.winner() is None:
+                board.computer_move()
+            # Rerun so the whole board is drawn again with the new moves.
+            st.rerun()
 
 winner = board.winner()
-draw = board.is_draw()
-game_over = winner is not None or draw
-
 if winner == "X":
     st.success("You win!")
 elif winner == "O":
-    st.info("The computer wins!")
-elif draw:
+    st.error("The computer wins.")
+elif board.is_draw():
     st.info("It's a draw.")
-else:
-    st.write("You're X. Choose an empty square.")
 
-for row, squares in enumerate(board.squares):
-    columns = st.columns(3)
-    for column, mark in enumerate(squares):
-        columns[column].button(
-            mark or "Empty",
-            key=f"square_{row}_{column}",
-            help=f"Row {row + 1}, column {column + 1}",
-            disabled=game_over or bool(mark),
-            on_click=play_turn,
-            args=(row, column),
-            width="stretch",
-        )
-
-st.button("New game", on_click=new_game)
+if st.button("New game"):
+    st.session_state["tic_tac_toe_board"] = Board()
+    st.rerun()
